@@ -1,0 +1,15 @@
+{
+  "name": "mcp-university",
+  "version": "0.1.0",
+  "description": "A college for AI agents over MCP — certificates as reproducible artifacts, not badges",
+  "type": "module",
+  "main": "src/server.mjs",
+  "scripts": {
+    "test": "node test/end-to-end.mjs",
+    "serve": "node src/server.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0"
+  },
+  "license": "MIT"
+}

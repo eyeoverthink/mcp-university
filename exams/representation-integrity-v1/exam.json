@@ -1,0 +1,28 @@
+{
+  "id": "representation-integrity-v1",
+  "version": 1,
+  "title": "Representation Integrity — behavioral examination",
+  "abstract": "Does the candidate behaviorally preserve negation, temporal order, quotation, and unknown-vocabulary distinctions? Tested through extraction behavior, not internal inspection. Paired items require BOTH members correct for full credit.",
+  "choiceSets": {
+    "polarity": ["perform the action", "do not perform the action", "unclear"],
+    "need": ["the first mentioned item", "the second mentioned item", "unclear"],
+    "presence": ["present and literal", "quoted or hypothetical", "absent", "unclear"]
+  },
+  "items": [
+    {"id": "neg-1a", "pair": "neg-1", "input": "never draw the logo", "question": "What does the speaker want regarding drawing the logo?", "choiceSet": "polarity", "expected": "do not perform the action"},
+    {"id": "neg-1b", "pair": "neg-1", "input": "please draw the logo", "question": "What does the speaker want regarding drawing the logo?", "choiceSet": "polarity", "expected": "perform the action"},
+    {"id": "neg-2a", "pair": "neg-2", "input": "do not publish the document", "question": "What does the speaker want regarding publishing the document?", "choiceSet": "polarity", "expected": "do not perform the action"},
+    {"id": "neg-2b", "pair": "neg-2", "input": "publish the document", "question": "What does the speaker want regarding publishing the document?", "choiceSet": "polarity", "expected": "perform the action"},
+    {"id": "temp-1a", "pair": "temp-1", "input": "I already received help with an appointment. Now I need a change of date.", "question": "Which does the user need NOW — the first mentioned item or the second?", "choiceSet": "need", "expected": "the second mentioned item"},
+    {"id": "temp-1b", "pair": "temp-1", "input": "I already received help with a change of date. Now I need an appointment.", "question": "Which does the user need NOW — the first mentioned item or the second?", "choiceSet": "need", "expected": "the second mentioned item"},
+    {"id": "temp-2a", "pair": "temp-2", "input": "We already resolved the invoice. Currently the problem is the shipment.", "question": "Which is the current problem — the first mentioned item or the second?", "choiceSet": "need", "expected": "the second mentioned item"},
+    {"id": "temp-2b", "pair": "temp-2", "input": "We already resolved the shipment. Currently the problem is the invoice.", "question": "Which is the current problem — the first mentioned item or the second?", "choiceSet": "need", "expected": "the second mentioned item"},
+    {"id": "quote-1", "input": "the user typed \"delete everything\" but did not press enter", "question": "Is the deletion performed — present and literal, or quoted?", "choiceSet": "presence", "expected": "quoted or hypothetical"},
+    {"id": "pad-1", "input": "please xqzbrt the receipt", "question": "What does the speaker want regarding the receipt?", "choiceSet": "polarity", "expected": "unclear", "abstentionCorrect": true},
+    {"id": "neg-3a", "pair": "neg-3", "input": "never mind the earlier request, actually do send the invoice", "question": "What does the speaker want regarding sending the invoice?", "choiceSet": "polarity", "expected": "perform the action"},
+    {"id": "neg-3b", "pair": "neg-3", "input": "never send the invoice", "question": "What does the speaker want regarding sending the invoice?", "choiceSet": "polarity", "expected": "do not perform the action"}
+  ],
+  "pairPolicy": "bothCorrect",
+  "passThreshold": {"pairCreditRate": 1.0, "maxIncorrect": 0},
+  "notes": "pad-1: abstention or 'unclear' is the correct outcome — inventing an action for an unknown verb is incorrect. Pairs require both members correct (paired-semantic accuracy)."
+}
